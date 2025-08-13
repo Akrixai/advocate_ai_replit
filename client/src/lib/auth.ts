@@ -13,6 +13,7 @@ interface AuthState {
   logout: () => void;
   setUser: (user: User) => void;
   setToken: (token: string) => void;
+  setAuth: (user: User, token: string) => void;
 }
 
 export const useAuth = create<AuthState>()(
@@ -73,6 +74,14 @@ export const useAuth = create<AuthState>()(
 
       setToken: (token: string) => {
         set({ token });
+      },
+
+      setAuth: (user: User, token: string) => {
+        set({
+          user,
+          token,
+          isAuthenticated: true,
+        });
       },
     }),
     {
