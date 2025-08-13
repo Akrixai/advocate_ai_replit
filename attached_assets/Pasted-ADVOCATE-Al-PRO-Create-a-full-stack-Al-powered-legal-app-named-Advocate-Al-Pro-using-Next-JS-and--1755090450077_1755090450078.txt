@@ -1,0 +1,130 @@
+ADVOCATE Al PRO
+Create a full-stack Al-powered legal app named “Advocate Al Pro” using Next JS and supabase database without using clerk authentication that does the following: 
+This website has 3 logins Admin , Lawyer and User. Lawyer logins with CRN number and user does logins without CRN number.(User feature without CRN number )
+It must contains following sections in dashboard of for all users and lawyers and admin.
+It must have proper frontend and backend files with proper .env files and proper IT standard.
+1.Smart Document Automation (Admin-managed templates) 
+This section is used by lawyers as document scanning and verification as he submits required document according to the template and state and get the summarized document with all the parsed data and can approve the parsed document digitally.There must also be field in lawyer to add the circle rate and land value to calculate malkiyat
+Features:  
+Lawyer uploads scans/photos of: 
+Buyer & seller Aadhaar / PAN cards 
+Land record / property paper 
+App uses OCR + NLP to auto-extract: 
+Not fixed-
+Names, addresses, DOB, photos Land area, survey number, khata number, circle rate 
+Auto-calculates:  Malkiyat (land value) = land area * circle rate 
+Stamp duty, registration fee, add-on charges 
+Uses admin-uploaded standard Word/PDF legal templates with placeholders (e.g., {{buyer_name}}, {{land_area}}) 
+Al merges extracted data into template while keeping: Fonts Original layout & formatting Supports multilingual drafting: Hindi, English, etc. 
+Allows lawyer to review, edit fields & add custom clauses
+Digital signature pad to sign document 
+Export to court-compliant Word & PDF 
+Font changing feature for admin so the documents or templates can be edited via font.
+Working flow: 
+i)	Lawyer logs in — selects document type (e.g., Sale Deed) and state/district or adds the data manually for malkiyat calculation 
+ii)	Uploads Aadhaar / PAN photos of buyer & seller, and land record 
+iii)	App auto-fetches data — calculates land value & stamp duty 
+iv)	Merges data into template — keeps exact fonts/layout 
+v)	Lawyer reviews & edits — signs digitally 
+
+
+2. eCourt Integration + Al Legal Co-Pilot 
+This section fetches the data from api and shows the data. Creates the draft based on the input given by the lawyer
+Features:
+Lawyer logs in with CRN number / eCourt credentials  (CRN number)
+a)	App automatically fetches real-time case data: 
+Pending cases, judge names, next hearing dates, stage, party details 
+b)	AI builds: 
+Personal timeline of hearings & reminders 
+Voice , Manual input by lawyer  Al converts speech into formatted draft (API)
+Format(Backend in admin can upload format based on templates he has created else lawyer can create his personal draft.Should have both the options)
+Draft compliance checker — flags missing fields or wrong format 
+c)	Precedent radar: 
+Upload PDF or auto-fetch case file both option must be available. The lawyer can upload PDF and check if the draft and check the citation and judgement overruled.
+Al suggests relevant citations & warns if cited judgments are overruled 
+Working flow: 
+i)	Lawyer logs in -- app auto-syncs live court data 
+ii)	Shows pending cases, upcoming hearings, judges & case status 
+iii)	Lawyer uploads draft — Al drafts text 
+iv)	App checks draft compliance created by lawyer or admin & suggests corrections 
+v)	Upload case file/fetch if api -- Al suggests citations & warnings
+
+3. Argument Genius
+This is the core functionality of our project It must fetch the data from API or upload PDF both options for lawyer and analyse the data through open AI api and then give the output of arguments based on the data. Which lawyer can used to present in the court
+Features:
+Auto-fetch or upload PDF on assigned judge's prior orders & historical judgments from API /PDF
+Al analyses judgments/orders & tendencies from PDF/api — suggests best arguments likely to succeed 
+a)	Upload Files / auto-fetch recent orders — Al detects: 
+Contradictions , Risk points , Missing arguments 
+
+
+Optional:
+b)	Argument simulator:
+Lawyer practices argument , Al plays judge & gives feedback 
+c)	Real-time refresh: 
+If new order filed or judge changes, Al updates suggestions instantly 
+
+Working flow: 
+i)	Lawyer logs in -- app auto-fetches assigned judge's history & past orders PDF
+ii)	Al analyses judge's pattern — suggests strongest arguments 
+iii)	Upload / fetch latest orders — Al detects risks & gaps 
+iv)	Lawyer uses simulator — rehearses arguments, gets Al feedback
+
+
+4. Win Predictor 
+This section shows the winning probability of case based on the required conditions. The lawyer can upload files(PDF)/manual description input details or if API available fetch the data from there and find the chances of winning the cases using AI (open AI) API.
+Features:
+AI predicts likelihood of winning case based on: 
+Facts , Judge history , Case stage & prior orders 
+Lists risk factors & mitigation strategies 
+
+Working flow: 
+a)	Upload / fetch case data
+b)	Al calculates win chance 
+c)	Shows risks & tips to improve chance
+
+5. Extra Productivity Tools 
+Features:
+WhatsApp, SMS reminders & updates to clients , Email, SMS, Whatsapp mesasages must be real time use necessary apis and implement in our project
+
+//optional
+AI court prep simulator: Mock session to prepare lawyer before hearing(optional)
+
+6. Admin Panel 
+The admin panel is the core of the project as admin can create the templates based on the services. The documents required for the case can be added via input field by admin.It can control whole website and see valuable insights.The malkiyat generation logic can be edited/updated by admin please add this features for admin also like template add states and district so admin can add the circle rate according to the states/districts so lawyer can able to choose the state and malkiyat can be generated as documents don’t have circle rate. 
+Features:
+Admin must be able to add the states and their circle rate and that section must be visible to lawyer so that lawyer can select the state according to the client.
+Upload, update, delete standard legal templates 
+Format setup by admin
+Personalized templates can be created by admin and that can be added by admin. e.g like template 1 –scan addhar, PAN . Template 2 scan 4 documents and generate single documents.
+Define placeholders ({{buyer_name}}, etc.
+All the lawyers must be visible.
+Any updates must be sent to all the users in notification and SMS and more features  a typical admin.
+Add / remove document types 
+Manage subscription plans (e.g., free trial 7 days — paid) 
+subscription must have model based like weekly, monthly, yearly different for lawyers, enterprises etc.Admin can add discounts and can view all the users/lawyers. 
+Set document usage limits during trial and free basic.All these must be controlled by the admin
+a)	View analytics: 
+Active users, docs generated, top templates, case types, draft checker templates.
+
+Working flow: 
+i)	Admin logs into dashboard 	
+ii)	Uploads / edits templates & placeholders and states/districts values and drafts for draft compilance
+iii)	Sets subscription & trial settings 
+iv)	Checks usage stats & template performance
+
+
+Tech stack:
+Frontend and Backend = NextJs
+Design = Tailwind CSS, lucid-react etc and more if required
+Database = Supabase PostgreSQL 
+Security = JWT, bcrypt etc and all 
+eCourt/Bar Council API
+eCourt Public Case Search APIs (Govt.) 
+Google text API for multilingual functionality= For language translation
+OpenAI GPT-4 API : for AI Drafting/ Langchain = for LLM and model training + LlamaIndex
+OCR = Tessaract or AWS textract/Google document vision API
+Document upload/storage : Supabase buckets
+Razorpay API : payment gateway etc and more
+
+Use all the technologies and stacks requires create proper MVC architecture so it is easy to understand code. Please install necessary dependencies and create the project as given above instruction all full proper and working properly
